@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday navya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff4d79,#ff8fb1,#ffd6e7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.container{
+position:relative;
+z-index:5;
+padding:30px;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.3);
+border-radius:25px;
+width:90%;
+max-width:700px;
+box-shadow:0 0 35px rgba(0,0,0,.25);
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:60px;
+font-family:'Dancing Script',cursive;
+text-shadow:0 0 15px white;
+margin-bottom:10px;
+}
+
+h2{
+font-size:35px;
+margin-bottom:20px;
+}
+
+#message{
+font-size:20px;
+line-height:1.8;
+min-height:130px;
+}
+
+button{
+margin-top:25px;
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff2d75;
+font-size:20px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#surprise{
+margin-top:20px;
+font-size:26px;
+font-weight:bold;
+color:#fff799;
+}
+
+.heart{
+position:absolute;
+color:#ff004c;
+font-size:25px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh) scale(.5);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120vh) scale(1.5);
+opacity:0;
+}
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<h2>❤️ Dear navya ❤️</h2>
+
+<div id="message"></div>
+
+<button onclick="showLove()">🎁 Open My Surprise</button>
+
+<div id="surprise"></div>
+
+</div>
+
+<audio id="music" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const text=`**💖 Happy Birthday Navya! 🎂**
+
+Aaj ka din mere liye bahut special hai, kyunki aaj tumhara birthday hai. ❤️
+Main dil se dua karta hoon ki tum hamesha khush raho, muskurati raho aur tumhare saare sapne poore hon. ✨
+Tumhari smile meri sabse badi khushi hai, aur tum meri life me bahut special ho. 💕
+Thank you meri zindagi ko itna khoobsurat banane ke liye. 🌹
+**Happy Birthday Once Again, Navya! ❤️🎉**
+`;
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,45);
+
+}
+
+}
+
+typing();
+
+function showLove(){
+
+document.getElementById("surprise").innerHTML=
+"💖 Forever & Always... I Love You navya 💖";
+
+fireworks();
+
+}
+
+for(let i=0;i<45;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(5+Math.random()*6)+"s";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+}
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+function fireworks(){
+
+for(let i=0;i<250;i++){
+
+particles.push({
+
+x:canvas.width/2,
+
+y:canvas.height/2,
+
+vx:(Math.random()-0.5)*12,
+
+vy:(Math.random()-0.5)*12,
+
+life:120,
+
+color:`hsl(${Math.random()*360},100%,60%)`
+
+});
+
+}
+
+}
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+p.x+=p.vx;
+
+p.y+=p.vy;
+
+p.life--;
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+
+ctx.fillStyle=p.color;
+
+ctx.fill();
+
+if(p.life<=0){
+
+particles.splice(index,1);
+
+}
+
+});
+
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
